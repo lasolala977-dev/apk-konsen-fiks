@@ -124,14 +124,17 @@
       <main>
           <div class="bg-sec-400 ">
               {{-- hero --}}
-              <div class="flex justify-center md:py-28 py-12 mx-auto max-w-7xl">
-                  <div class="flex  flex-col justify-center md:w-3/5  mx-12 md:ms-20 md:mx-0">
-                      <h1 class=" md:text-start text-center  font-bold text-gray-900 mb-8  md:text-7xl text-4xl ">
+            <!-- Karena gambar mobil sudah muncul di hero, ini diubah tampilan nya biar mobilnya muncul di kanan dan text nya kekiri  -->
+              <div class="flex flex-col md:flex-row justify-between items-center md:py-28 py-12 mx-auto max-w-7xl px-4 md:px-8">
+                  <div class="flex flex-col justify-center md:w-1/2 mb-10 md:mb-0">
+                      <h1 class=" md:text-start text-center  font-bold text-gray-900 mb-8  md:text-6xl text-4xl ">
                           CARA MUDAH DAN CEPAT UNTUK MENYEWA MOBIL</h1>
-                      <div class="md:w-3/5 md:hidden  ">
-                          <img loading="lazy" src="/storage/images/home car.png" alt="home car">
+                      <div class="md:hidden flex justify-center w-full mb-8">
+                        <!-- fix nama file gambarnya typo makanya dia tra muncul-->
+                          <!-- <img loading="lazy" src="/storage/images/home car.png" alt="home car"> -->
+                          <img loading="lazy" src="/storage/images/hero.png" alt="home car" class="w-full max-w-sm">
                       </div>
-                      <p class="text-justify md:mx-0 mx-8 ">Mau liburan akhir pekan atau perjalanan jauh, kami siap
+                      <p class="text-justify md:text-left text-gray-800 md:mx-0 mx-4 md:pr-10 text-lg">Mau liburan akhir pekan atau perjalanan jauh, kami siap
                           membantu. Dengan pilihan kendaraan yang beragam dan sistem pemesanan yang mudah, sewa mobil
                           jadi
                           lebih praktis.</p>
@@ -160,7 +163,9 @@
                       </div>
                   </div>
                   
-
+                  <div class="hidden md:flex md:w-1/2 justify-end items-center pl-8">
+                      <img loading="lazy" src="/storage/images/hero.png" alt="home car" class="w-full max-w-2xl object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500">
+                  </div>
               </div>
               {{-- Cars Section --}}
               <div class="mx-auto max-w-7xl">
