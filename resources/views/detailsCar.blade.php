@@ -308,7 +308,7 @@
                      <div class="pt-6">
                          @if ($car->status === 'tersedia')
                              {{-- <a href="{{ route('reservations.create', $car->id) }}" --}}
-                             <a href="{{ route('reservations.create', $car->id) }}"
+                             <a href= "{{ route('reservations.create', $car->id) }}"
                                  class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-lg text-center block transition-colors">
                                  Pesan Sekarang
                              </a>

@@ -74,7 +74,8 @@
                                       <a href="/profile" class="block px-4 py-2 hover:bg-pr-200">Profile</a>
                                   </li>
                                   <li>
-                                      <a href="#" class="block px-4 py-2 hover:bg-pr-200">Reservasi Saya</a>
+                                      <a href="{{ route('my-reservations') }}"
+                                      class="block px-4 py-2 hover:bg-pr-200">Reservasi Saya</a>
                                   </li>
                                   <li>
                                       <a class="block px-4 py-2 hover:bg-pr-200" href="/logout"
@@ -149,7 +150,7 @@
                                   </button>
                               </a>
                           @else
-                              <a href="#" class="w-full sm:w-auto">
+                              <a href="{{ route('my-reservations') }}" class="w-full sm:w-auto">
                                   <button
                                       class="w-full sm:w-40 px-6 py-3 bg-transparent hover:bg-orange-500 text-orange-500 hover:text-white font-semibold rounded-lg border-2 border-orange-500 transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg hover:shadow-xl">
                                       Reservasi Saya
@@ -158,9 +159,7 @@
                           @endif
                       </div>
                   </div>
-                  <div class="md:w-3/5 hidden md:block  ">
-                      <img loading="lazy" src="/storage/images/Hero.png" alt="hero car">
-                  </div>
+                  
 
               </div>
               {{-- Cars Section --}}

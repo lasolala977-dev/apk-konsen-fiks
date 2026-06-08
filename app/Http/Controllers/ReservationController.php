@@ -24,7 +24,7 @@ class ReservationController extends Controller
     }
 
     /**
-     * Show reservation form for a car
+     * show reservation form car
      */
     public function create($carId)
     {
@@ -75,7 +75,7 @@ class ReservationController extends Controller
         // Calculate rental days
         $startDate = Carbon::parse($validated['start_date']);
         $endDate = Carbon::parse($validated['end_date']);
-        $totalDays = $startDate->diffInDays($endDate) + 1; // Include both start and end date
+        $totalDays = $startDate->diffInDays($endDate) + 1; // masukan kedua tanggal termasuk dalam perhitungan
 
         // Check minimum rental days
         if ($totalDays < $car->minimum_rental_days) {

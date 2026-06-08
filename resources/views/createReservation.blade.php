@@ -12,7 +12,7 @@
     {{-- sweet alert --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     {{-- flatpickr JS --}}
-    @include('flatpickr::components.style')
+
     @vite('resources/css/app.css')
     @vite('resources/js/app.js')
     <style>
@@ -29,7 +29,7 @@
             <div class="flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
                 {{-- LOGO --}}
                 <a href="/home" class="flex items-center">
-                    <img loading="lazy" src="/storage/images/logos/logo2.png" class="mr-3 h-12" alt="Flowbite Logo" />
+                    <img loading="lazy" src="/storage/images/logos/logo2.png" class="mr-3 h-12" alt="" />
                 </a>
 
                 {{-- Client Menu --}}
@@ -434,6 +434,7 @@
             }
         }
 
+//mengubah format tanggal ke bahasa indonesia
         function formatDate(date) {
             const options = {
                 year: 'numeric',
