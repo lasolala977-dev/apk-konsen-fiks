@@ -9,6 +9,7 @@ use App\Http\Controllers\ReservationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -57,6 +58,10 @@ Route::put('/reviews/{id}', [ReviewController::class, 'update'])->name('reviews.
 Route::delete('/reviews/{id}', [ReviewController::class, 'destroyOwn'])->name('reviews.destroy');
 
 Route::get('/admin/dashboard', [MenuController::class, 'showAdminDashboard']);
+
+    // Report routes
+    Route::get('/admin/reports/cars', [ReportController::class, 'exportCarsPdf'])->name('admin.reports.cars');
+    Route::get('/admin/reports/reservations', [ReportController::class, 'exportReservationsPdf'])->name('admin.reports.reservations');
 
 // TEST ROUTE - Remove this after debugging
     Route::get('/admin/test-update', function () {
