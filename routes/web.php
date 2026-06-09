@@ -29,7 +29,6 @@ Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 've
     ->name('verification.verify');
 
 
-
 // ========== CAR ROUTES ==========
 Route::get('/home', [MenuController::class, 'showHomePage']);
 Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
@@ -46,15 +45,16 @@ Route::get('/reservations/{car}/available-dates', [ReservationController::class,
 
 // ======= payment routes ========
 Route::get('/payments/{id}', [PaymentController::class, 'show'])->name('payments.show');
-    Route::post('/payments/{id}/process', [PaymentController::class, 'process'])->name('payment.process');
-    Route::get('/payments/{id}/success', [PaymentController::class, 'success'])->name('payment.success');
+Route::post('/payments/{id}/process', [PaymentController::class, 'process'])->name('payment.process');
+Route::get('/payments/{id}/success', [PaymentController::class, 'success'])->name('payment.success');
 
-
-
-
-
-
-
+// tambah routes review
+// Review routes for users
+Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+Route::get('/reviews', [ReviewController::class, 'myReviews'])->name('reviews.my');
+Route::get('/reviews/{id}/edit', [ReviewController::class, 'edit'])->name('reviews.edit');
+Route::put('/reviews/{id}', [ReviewController::class, 'update'])->name('reviews.update');
+Route::delete('/reviews/{id}', [ReviewController::class, 'destroyOwn'])->name('reviews.destroy');
 
 Route::get('/admin/dashboard', [MenuController::class, 'showAdminDashboard']);
 

@@ -13,7 +13,7 @@
      <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
      <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
      {{-- flatpickr JS --}}
-     {{-- @include('flatpickr::components.style') --}}
+      
      @vite('resources/css/app.css')
      @vite('resources/js/app.js')
      <style>
@@ -23,9 +23,9 @@
      </style>
  </head>
 
- <body class="bg-sec-400">
+ <body>
      <!-- Navigation -->
-     {{-- 
+      {{-- 
         Kondisi Sebelumnya: Kode navbar ditulis berulang (duplikasi) sepanjang puluhan baris di setiap halaman pengguna.
         Perbaikan: Menggunakan komponen Navbar Pengguna (<x-user-navbar />).
         Manfaat: Mencegah duplikasi kode (DRY) dan memudahkan pemeliharaan.
@@ -36,7 +36,7 @@
 
      <div class="bg-white min-h-screen">
          <!-- Main Car Details Section -->
-         <div class="mx-auto max-w-7xl px-4 py-8">
+         <div class="mx-auto max-w-screen-xl px-4 py-8">
 
              <!-- Breadcrumb -->
              <nav class="mb-8">
@@ -54,7 +54,7 @@
                  <!-- Left Column - Images -->
                  <div class="space-y-4">
                      <!-- Main Image -->
-                     <div class="relative aspect-4/3 overflow-hidden rounded-lg shadow-lg">
+                     <div class="relative aspect-[4/3] overflow-hidden rounded-lg shadow-lg">
                          <img id="mainImage" src="{{ $car->image_url }}" alt="{{ $car->brand }} {{ $car->model }}"
                              class="w-full h-full object-cover">
                          @if ($car->reduce > 0)
@@ -237,8 +237,7 @@
                      <!-- Book Now Button -->
                      <div class="pt-6">
                          @if ($car->status === 'tersedia')
-                             {{-- <a href="{{ route('reservations.create', $car->id) }}" --}}
-                             <a href= "{{ route('reservations.create', $car->id) }}"
+                             <a href="{{ route('reservations.create', $car->id) }}"
                                  class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-lg text-center block transition-colors">
                                  Pesan Sekarang
                              </a>
@@ -285,14 +284,13 @@
                                  </div>
                                  <span
                                      class="ml-2 text-lg font-semibold text-gray-900">{{ number_format($car->stars, 1) }}</span>
-                                 {{-- <span class="ml-1 text-gray-600">({{ $car->reviews()->approved()->count() }}
-                                     Ulasan)</span> --}}
-                                 <span class="ml-1 text-gray-600">Belum Ada Ulsaan</span>
+                                 <span class="ml-1 text-gray-600">({{ $car->reviews()->approved()->count() }}
+                                     Ulasan)</span>
                              </div>
                          </div>
 
                          <div class="space-y-6">
-                             {{-- @forelse($car->reviews()->approved()->get() as $review)
+                             @forelse($car->reviews()->approved()->get() as $review)
                                  <div class="bg-gray-50 rounded-lg p-6">
                                      <div class="flex items-center justify-between mb-3">
                                          <div class="flex items-center">
@@ -320,13 +318,13 @@
                                          </div>
                                      </div>
                                      <p class="text-gray-700">{{ $review->comment }}</p>
-                                 </div> --}}
-                             {{-- @empty --}}
-                             <div class="bg-gray-50 rounded-lg p-8 text-center">
-                                 <p class="text-gray-600">Belum ada ulasan untuk mobil
-                                     ini.</p>
-                             </div>
-                             {{-- @endforelse --}}
+                                 </div>
+                             @empty
+                                 <div class="bg-gray-50 rounded-lg p-8 text-center">
+                                     <p class="text-gray-600">Belum ada ulasan untuk mobil
+                                         ini.</p>
+                                 </div>
+                             @endforelse
                          </div>
 
                          <!-- Review Form -->
@@ -360,71 +358,88 @@
                                          </ul>
                                      </div>
                                  @endif
-                                 <form method="POST" action="/reviews" id="reviewForm">
-                                     @csrf
-                                     <input type="hidden" name="car_id" value="{{ $car->id }}">
-                                     <!-- Rating -->
-                                     <div class="mb-4">
-                                         <label class="block text-sm font-medium text-gray-700 mb-2">Rating</label>
-                                         <div class="flex items-center space-x-1">
-                                             <button type="button" onclick="setRating(1)"
-                                                 class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
-                                                 <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
-                                                     <path
-                                                         d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                                 </svg>
-                                             </button>
-                                             <button type="button" onclick="setRating(2)"
-                                                 class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
-                                                 <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
-                                                     <path
-                                                         d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                                 </svg>
-                                             </button>
-                                             <button type="button" onclick="setRating(3)"
-                                                 class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
-                                                 <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
-                                                     <path
-                                                         d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                                 </svg>
-                                             </button>
-                                             <button type="button" onclick="setRating(4)"
-                                                 class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
-                                                 <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
-                                                     <path
-                                                         d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                                 </svg>
-                                             </button>
-                                             <button type="button" onclick="setRating(5)"
-                                                 class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
-                                                 <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
-                                                     <path
-                                                         d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                                 </svg>
-                                             </button>
+
+                                 @if (session('user_id'))
+                                     <form method="POST" action="/reviews" id="reviewForm">
+                                         @csrf
+                                         <input type="hidden" name="car_id" value="{{ $car->id }}">
+                                         <!-- Rating -->
+                                         <div class="mb-4">
+                                             <label class="block text-sm font-medium text-gray-700 mb-2">Rating</label>
+                                             <div class="flex items-center space-x-1">
+                                                 <button type="button" onclick="setRating(1)"
+                                                     class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
+                                                     <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
+                                                         <path
+                                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                                     </svg>
+                                                 </button>
+                                                 <button type="button" onclick="setRating(2)"
+                                                     class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
+                                                     <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
+                                                         <path
+                                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                                     </svg>
+                                                 </button>
+                                                 <button type="button" onclick="setRating(3)"
+                                                     class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
+                                                     <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
+                                                         <path
+                                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                                     </svg>
+                                                 </button>
+                                                 <button type="button" onclick="setRating(4)"
+                                                     class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
+                                                     <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
+                                                         <path
+                                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                                     </svg>
+                                                 </button>
+                                                 <button type="button" onclick="setRating(5)"
+                                                     class="rating-star text-gray-300 hover:text-yellow-400 focus:outline-none transition-colors">
+                                                     <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
+                                                         <path
+                                                             d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                                     </svg>
+                                                 </button>
+                                             </div>
+                                             <input type="hidden" name="rating" id="rating" value="5"
+                                                 required>
                                          </div>
-                                         <input type="hidden" name="rating" id="rating" value="5"
-                                             required>
+
+                                         <!-- Comment -->
+                                         <div class="mb-4">
+                                             <label for="comment"
+                                                 class="block text-sm font-medium text-gray-700 mb-2">Komentar
+                                                 <span class="text-red-500">*</span></label>
+                                             <textarea name="comment" id="comment" rows="4" required
+                                                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                                                 placeholder="Bagikan pengalaman Anda dengan mobil ini... (minimal 10 karakter)">{{ old('comment') }}</textarea>
+                                             <p class="text-xs text-gray-500 mt-1">Minimal 10 karakter</p>
+                                         </div>
+
+                                         <!-- Submit Button -->
+                                         <button type="submit"
+                                             class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                                             Kirim Ulasan
+                                         </button>
+                                     </form>
+                                 @else
+                                     <div class="text-center py-8">
+                                         <svg class="mx-auto h-12 w-12 text-gray-400" fill="none"
+                                             stroke="currentColor" viewBox="0 0 24 24">
+                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                 d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                                             </path>
+                                         </svg>
+                                         <p class="mt-2 text-sm text-gray-600">Anda harus login terlebih dahulu untuk
+                                             memberikan ulasan.</p>
+                                         <a href="/login"
+                                             class="mt-4 inline-block bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-6 rounded-md transition-colors">
+                                             Login
+                                         </a>
                                      </div>
-
-                                     <!-- Comment -->
-                                     <div class="mb-4">
-                                         <label for="comment"
-                                             class="block text-sm font-medium text-gray-700 mb-2">Komentar
-                                             <span class="text-red-500">*</span></label>
-                                         <textarea name="comment" id="comment" rows="4" required
-                                             class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
-                                             placeholder="Bagikan pengalaman Anda dengan mobil ini... (minimal 10 karakter)">{{ old('comment') }}</textarea>
-                                         <p class="text-xs text-gray-500 mt-1">Minimal 10 karakter</p>
-                                     </div>
-
-                                     <!-- Submit Button -->
-                                     <button type="submit"
-                                         class="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-4 rounded-md transition-colors">
-                                         Kirim Ulasan
-                                     </button>
-                                 </form>
-
+                                 @endif
                              </div>
 
                          </div>
@@ -445,7 +460,7 @@
                              <div
                                  class="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
                                  <a href="/cars/{{ $relatedCar->id }}">
-                                     <div class="aspect-4/3 overflow-hidden relative">
+                                     <div class="aspect-[4/3] overflow-hidden relative">
                                          <img src="{{ $relatedCar->image_url }}"
                                              alt="{{ $relatedCar->brand }} {{ $relatedCar->model }}"
                                              class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
@@ -489,7 +504,6 @@
          </div>
 
      </div>
-
      <script>
          // Rating Stars Functionality
          function setRating(rating) {
@@ -512,5 +526,4 @@
          });
      </script>
  </body>
-
  </html>
