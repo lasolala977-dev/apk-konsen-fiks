@@ -264,7 +264,7 @@
                                      Mobil</label>
 
                                  <!-- Two Column Layout for Images -->
-                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                 <div class="grid grid-cols-1 gap-4">
                                      <!-- Upload Gambar Utama -->
                                      <div>
                                          <label class="block text-sm font-medium text-gray-700 mb-2">Gambar
@@ -291,41 +291,12 @@
                                              </div>
                                          </div>
                                          <div id="main-preview" class="mt-2" style="display: none;">
-                                             <img class="w-full h-24 object-cover rounded border border-gray-200"
+                                             <img class="w-full h-48 object-contain bg-gray-50 rounded border border-gray-200"
                                                  alt="Main image preview">
                                          </div>
                                      </div>
 
-                                     <!-- Upload Gallery Images -->
-                                     <div>
-                                         <label class="block text-sm font-medium text-gray-700 mb-2">Gambar Galeri
-                                             (Opsional)</label>
-
-                                         <div
-                                             class="flex items-center justify-center px-4 py-6 border-2 border-dashed rounded border-gray-300 bg-white">
-                                             <div class="text-center">
-                                                 <svg class="w-8 h-8 mx-auto text-gray-300 mb-1" fill="none"
-                                                     stroke="currentColor" viewBox="0 0 24 24">
-                                                     <path stroke-linecap="round" stroke-linejoin="round"
-                                                         stroke-width="2"
-                                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
-                                                     </path>
-                                                 </svg>
-                                                 <label for="gallery-images" class="cursor-pointer block">
-                                                     <span class="text-sm text-orange-500 hover:text-orange-600">Upload
-                                                         gallery images</span>
-                                                     <input id="gallery-images" name="gallery_images[]"
-                                                         type="file" accept="image/*" multiple class="sr-only"
-                                                         onchange="previewMultipleImages(this, 'gallery-preview')">
-                                                 </label>
-                                                 <p class="text-xs text-gray-400 mt-0.5">Select multiple images</p>
-                                             </div>
-                                         </div>
-                                         <div id="gallery-preview" class="mt-2 grid grid-cols-2 gap-2"
-                                             style="display: none;">
-                                             <!-- Gallery previews will be inserted here -->
-                                         </div>
-                                     </div>
+                                    <!-- {{-- Fitur Upload Gallery Images dihapus karena tidak digunakan (useless) --}} -->
                                  </div>
 
                              </div>
@@ -357,27 +328,7 @@
              }
          }
 
-         function previewMultipleImages(input, previewId) {
-             const preview = document.getElementById(previewId);
-             preview.innerHTML = '';
-
-             if (input.files) {
-                 Array.from(input.files).forEach((file, index) => {
-                     const reader = new FileReader();
-                     reader.onload = function(e) {
-                         const div = document.createElement('div');
-                         div.className = 'relative';
-                         div.innerHTML = `
-                             <img src="${e.target.result}" class="w-full h-24 object-cover rounded border border-gray-200">
-                             <span class="absolute top-1 left-1 bg-green-500 text-white text-xs px-2 py-0.5 rounded font-medium">Gallery ${index + 1}</span>
-                         `;
-                         preview.appendChild(div);
-                     }
-                     reader.readAsDataURL(file);
-                 });
-                 preview.style.display = 'grid';
-             }
-         }
+         // {{-- Fungsi previewMultipleImages dihapus karena tidak digunakan --}}
 
          document.getElementById('createCarForm').addEventListener('submit', function(e) {
              e.preventDefault();

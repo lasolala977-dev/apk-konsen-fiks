@@ -250,8 +250,7 @@ class CarController extends Controller
                 'engine' => 'required|string',
                 'price_per_day' => 'required|numeric|min:0',
                 'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-                'gallery_images' => 'nullable|array',
-                'gallery_images.*' => 'image|mimes:jpeg,png,jpg|max:2048',
+                // Validasi gallery_images dihapus karena tidak digunakan
                 'status' => 'required|in:tersedia,disewa,perbaikan',
                 'reduce' => 'nullable|numeric|min:0|max:100',
                 'transmission' => 'required|in:manual,automatic,cvt',
@@ -267,7 +266,7 @@ class CarController extends Controller
                 'minimum_rental_days' => 'nullable|integer|min:1'
             ]);
 
-            $data = $request->except('image', 'gallery_images', 'features');
+            $data = $request->except('image', 'features'); // gallery_images dihapus dari except
 
             // Handle main image upload
             if ($request->hasFile('image')) {
@@ -275,15 +274,7 @@ class CarController extends Controller
                 $data['image'] = '/storage/' . $imagePath;
             }
 
-            // Handle gallery images upload
-            if ($request->hasFile('gallery_images')) {
-                $galleryPaths = [];
-                foreach ($request->file('gallery_images') as $galleryImage) {
-                    $galleryPath = $galleryImage->store('images/cars/gallery', 'public');
-                    $galleryPaths[] = '/storage/' . $galleryPath;
-                }
-                $data['gallery_images'] = $galleryPaths;
-            }
+            // Logika upload gallery_images dihapus karena tidak digunakan
 
             // Handle features
             if ($request->has('features')) {
@@ -372,7 +363,7 @@ class CarController extends Controller
                 'minimum_rental_days' => 'nullable|integer|min:1'
             ]);
 
-            $data = $request->except('image', 'gallery_images', 'features');
+            $data = $request->except('image', 'features'); // gallery_images dihapus dari except
 
             // Handle main image upload
             if ($request->hasFile('image')) {
@@ -385,19 +376,7 @@ class CarController extends Controller
                 $data['image'] = '/storage/' . $imagePath;
             }
 
-            // Handle gallery images upload
-            if ($request->hasFile('gallery_images')) {
-                $galleryPaths = [];
-                foreach ($request->file('gallery_images') as $galleryImage) {
-                    $galleryPath = $galleryImage->store('images/cars/gallery', 'public');
-                    $galleryPaths[] = '/storage/' . $galleryPath;
-                }
-
-                // Merge dengan gallery yang sudah ada (jika ada)
-                // $car->gallery_images sudah auto-cast ke array oleh model
-                $existingGallery = $car->gallery_images ?? [];
-                $data['gallery_images'] = array_merge($existingGallery, $galleryPaths);
-            }
+            // Logika upload gallery_images dihapus karena tidak digunakan
 
             // Handle features
             if ($request->has('features')) {

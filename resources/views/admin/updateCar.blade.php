@@ -31,7 +31,7 @@
     --}}
     <x-admin-navbar />
     <div class="my-20 flex flex-col justify-center items-center mx-auto max-w-screen-xl">
-        <form class="w-full" method='post' action='/admin/cars/{{ $car->id }}' id="updateCarForm">
+        <form class="w-full" method='post' action='/admin/cars/{{ $car->id }}' id="updateCarForm" enctype="multipart/form-data">
             @csrf
             <div
                 class="md:w-2/3 w-5/6 md:px-24 px-4 pb-8 mx-auto mt-2 space-y-12 bg-white border-2 border-gray-300 rounded-md shadow-lg">
@@ -293,7 +293,7 @@
                             <div class="mt-2">
                                 <textarea id="features" name="features" rows="3"
                                     placeholder="Contoh: AC, GPS Navigasi, Bluetooth, Jok Kulit, Sunroof"
-                                    class="block w-full rounded-md border-0 py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-orange-400 sm:text-sm sm:leading-6">AC, Bluetooth, GPS, USB Charging</textarea>
+                                    class="block w-full rounded-md border-0 py-1.5 px-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-orange-400 sm:text-sm sm:leading-6">{{ old('features', is_array($car->features) ? implode(', ', $car->features) : $car->features) }}</textarea>
                             </div>
                             <p class="mt-1 text-sm leading-6 text-gray-600">Daftar fitur utama mobil ini, pisahkan
                                 dengan koma.</p>
@@ -305,7 +305,7 @@
                                     Mobil</label>
 
                                 <!-- Two Column Layout for Images -->
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="grid grid-cols-1 gap-4">
                                     <!-- Gambar Saat Ini -->
                                     <div>
                                         <label class="block text-sm font-medium text-gray-700 mb-2">Gambar Saat
@@ -316,18 +316,7 @@
                                             if ($car->image) {
                                                 $allImages[] = ['url' => $car->image, 'label' => 'Main'];
                                             }
-                                            $galleryImages = [];
-                                            if ($car->gallery_images) {
-                                                $galleryImages = is_array($car->gallery_images)
-                                                    ? $car->gallery_images
-                                                    : json_decode($car->gallery_images, true) ?? [];
-                                            }
-                                            foreach ($galleryImages as $index => $galleryImage) {
-                                                $allImages[] = [
-                                                    'url' => $galleryImage,
-                                                    'label' => 'Gallery ' . ($index + 1),
-                                                ];
-                                            }
+                                            // Parsing $galleryImages dihapus karena tidak digunakan
                                         @endphp
 
                                         @if (count($allImages) > 0)
@@ -336,7 +325,7 @@
                                                     <div class="relative">
                                                         <img src="{{ asset($image['url']) }}"
                                                             alt="{{ $image['label'] }}"
-                                                            class="w-full h-24 object-cover rounded border border-gray-200">
+                                                            class="w-full h-48 object-contain bg-gray-50 rounded border border-gray-200">
                                                         <span
                                                             class="absolute top-1 left-1 {{ $image['label'] === 'Main' ? 'bg-blue-500' : 'bg-green-500' }} text-white text-xs px-2 py-0.5 rounded font-medium">{{ $image['label'] }}</span>
                                                     </div>
@@ -376,40 +365,12 @@
                                                 </div>
                                             </div>
                                             <div id="main-preview-update" class="mt-2" style="display: none;">
-                                                <img class="w-full h-24 object-cover rounded border border-gray-200"
+                                                <img class="w-full h-48 object-contain bg-gray-50 rounded border border-gray-200"
                                                     alt="Main image preview">
                                             </div>
                                         </div>
 
-                                        <!-- Upload Gallery -->
-                                        <div>
-                                            <div
-                                                class="flex items-center justify-center px-4 py-6 border-2 border-dashed rounded border-gray-300 bg-white">
-                                                <div class="text-center">
-                                                    <svg class="w-8 h-8 mx-auto text-gray-300 mb-1" fill="none"
-                                                        stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
-                                                        </path>
-                                                    </svg>
-                                                    <label for="gallery-images-update" class="cursor-pointer block">
-                                                        <span
-                                                            class="text-sm text-orange-500 hover:text-orange-600">Upload
-                                                            gallery images</span>
-                                                        <input id="gallery-images-update" name="gallery_images[]"
-                                                            type="file" accept="image/*" multiple class="sr-only"
-                                                            onchange="previewMultipleImages(this, 'gallery-preview-update')">
-                                                    </label>
-                                                    <p class="text-xs text-gray-400 mt-0.5">Select multiple images</p>
-                                                </div>
-                                            </div>
-                                            <div id="gallery-preview-update" class="mt-2 grid grid-cols-2 gap-2"
-                                                style="display: none;">
-                                                <!-- Gallery previews will be inserted here -->
-                                            </div>
-                                        </div>
-                                    </div>
+                                        <!-- {{-- Upload Gallery dihapus karena tidak digunakan --}} -->
                                 </div>
 
                             </div>
@@ -429,6 +390,17 @@
     </div>
 
     <script>
+        function previewImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.querySelector('img').src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
         document.querySelector('form').addEventListener('submit', function(e) {
             e.preventDefault();
 

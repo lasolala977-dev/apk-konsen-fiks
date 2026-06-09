@@ -33,7 +33,7 @@ class Car extends Model
         'year',
         'description',
         'images',
-        'gallery_images',
+        // 'gallery_images', // dihapus karena tidak digunakan
         'mileage',
         'available_for_long_term',
         'minimum_rental_days'
@@ -42,7 +42,7 @@ class Car extends Model
     protected $casts = [
         'features' => 'array',
         'images' => 'array',
-        'gallery_images' => 'array',
+        // 'gallery_images' => 'array', // dihapus karena tidak digunakan
         'price_per_day' => 'decimal:2',
         'reduce' => 'decimal:2',
         'stars' => 'decimal:1',

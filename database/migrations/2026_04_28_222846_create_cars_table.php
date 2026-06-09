@@ -33,7 +33,7 @@ return new class extends Migration
             $table->integer('year');
             $table->text('description')->nullable();
             $table->json('images')->nullable();
-            $table->json('gallery_images')->nullable();
+            // $table->json('gallery_images')->nullable(); // dihapus karena tidak digunakan
             $table->integer('mileage')->default(0)->comment('Kilometer');
             $table->boolean('available_for_long_term')->default(false);
             $table->integer('minimum_rental_days')->default(1);
