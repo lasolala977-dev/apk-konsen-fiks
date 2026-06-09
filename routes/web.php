@@ -36,6 +36,9 @@ Route::middleware('user')->group(function () {
     Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
     Route::get('/cars/search', [CarController::class, 'search'])->name('cars.search');
     Route::get('/cars/{car}', [CarController::class, 'show'])->name('cars.show');
+    Route::get('/profile', [ProfileController::class, 'showProfilePage']);
+    Route::post('/profile', [ProfileController::class, 'updateProfile']);
+
 
     // ======= Reservation routes for users =======
     Route::get('/reservations/create/{car}', [ReservationController::class, 'create'])->name('reservations.create');
