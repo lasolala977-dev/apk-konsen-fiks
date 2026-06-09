@@ -569,9 +569,9 @@
     </main>
 
     <!-- Actions Modal -->
-    <div id="actionsModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+    <div id="actionsModal" class="fixed inset-0 bg-gray-600/50 overflow-y-auto h-full w-full hidden z-50">
         <div class="flex items-center justify-center min-h-screen px-4 py-8">
-            <div class="relative mx-auto p-6 border w-full max-w-md shadow-2xl rounded-lg bg-white">
+            <div class="relative mx-auto p-6 w-full max-w-md shadow-2xl rounded-lg bg-white">
                 <div class="text-center">
                     <h3 class="text-lg font-medium text-gray-900 mb-4">Reservation Actions</h3>
                     <p id="actionsCarName" class="text-sm text-gray-600 mb-6"></p>
@@ -627,8 +627,8 @@
     </div>
 
     <!-- Return Modal -->
-    <div id="returnModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
-        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+    <div id="returnModal" class="hidden fixed inset-0 bg-gray-600/50 overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 w-96 shadow-lg rounded-md bg-white">
             <div class="mt-3">
                 <h3 class="text-lg font-medium text-gray-900 mb-4" id="modalTitle">
                     Tandai Sebagai Telah Dikembalikan
@@ -669,9 +669,9 @@
     </div>
 
     <!-- Status Modal -->
-    <div id="statusModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+    <div id="statusModal" class="hidden fixed inset-0 bg-gray-600/50 overflow-y-auto h-full w-full z-50">
         <div class="flex items-center justify-center min-h-screen px-4 py-8">
-            <div class="relative mx-auto p-6 border w-full max-w-md shadow-2xl rounded-lg bg-white">
+            <div class="relative mx-auto p-6 w-full max-w-md shadow-2xl rounded-lg bg-white">
                 <div class="text-center">
                     <h3 class="text-lg font-medium text-gray-900 mb-4">Update Status Reservasi</h3>
                     <p id="statusCarName" class="text-sm text-gray-600 mb-4"></p>
@@ -709,9 +709,9 @@
     </div>
 
     <!-- Payment Modal -->
-    <div id="paymentModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+    <div id="paymentModal" class="hidden fixed inset-0 bg-gray-600/50 overflow-y-auto h-full w-full z-50">
         <div class="flex items-center justify-center min-h-screen px-4 py-8">
-            <div class="relative mx-auto p-6 border w-full max-w-md shadow-2xl rounded-lg bg-white">
+            <div class="relative mx-auto p-6 w-full max-w-md shadow-2xl rounded-lg bg-white">
                 <div class="text-center">
                     <h3 class="text-lg font-medium text-gray-900 mb-4">Update Status Pembayaran</h3>
                     <p id="paymentCarName" class="text-sm text-gray-600 mb-4"></p>
