@@ -12,8 +12,7 @@ class DateHelper
     const TIMEZONE = 'Asia/Makassar';
 
     /**
-     * Get current date/time dengan timezone Makassar
-     *
+     * Get current date/time dengan timezone Makassar 
      * @return Carbon
      */
     public static function now()
@@ -23,7 +22,7 @@ class DateHelper
 
     /**
      * Get current date (start of day) dengan timezone Makassar
-     *
+     * 
      * @return Carbon
      */
     public static function today()
@@ -33,7 +32,7 @@ class DateHelper
 
     /**
      * Parse date dengan timezone Makassar
-     *
+     * 
      * @param string $date
      * @return Carbon
      */
@@ -45,7 +44,7 @@ class DateHelper
     /**
      * Hitung sisa hari dari hari ini sampai tanggal tertentu (inclusive)
      * Termasuk hari ini dalam perhitungan
-     *
+     * 
      * @param string|Carbon $endDate
      * @return array ['days' => int, 'text' => string]
      */
@@ -86,7 +85,7 @@ class DateHelper
 
     /**
      * Format date untuk display
-     *
+     * 
      * @param string|Carbon $date
      * @param string $format
      * @return string

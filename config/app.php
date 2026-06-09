@@ -65,7 +65,8 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Asia/Makassar', //ini sebelumnya default UTC buat waktu yang disimpan di database tidak sinkron
+    //di ganti ke Makassar biar sama
 
     /*
     |--------------------------------------------------------------------------
