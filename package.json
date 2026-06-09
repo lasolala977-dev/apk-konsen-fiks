@@ -8,6 +8,8 @@
     "devDependencies": {
         "alpinejs": "^3.4.2",
         "axios": "^1.6.4",
+        "postcss": "^8.4.31",
+        "autoprefixer": "^10.4.2",
         "baseline-browser-mapping": "^2.9.14",
         "laravel-vite-plugin": "^1.0.0",
         "vite": "^6.3.6"
