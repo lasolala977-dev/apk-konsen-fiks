@@ -1,0 +1,127 @@
+Analyze the entire system and provide a complete feature flow explanation based on the actual source code.
+
+For each feature, explain the flow from the moment the user clicks a button, menu, or navigation item until the final result is displayed or stored.
+
+For every step, include:
+
+* What event is triggered
+* Which route is called
+* Which controller function executes
+* Which middleware runs before the controller
+* Which service/helper function is used
+* Which model is accessed
+* Which database tables are involved
+* Which views/pages/components are rendered
+* What validation is performed
+* What data is sent and received
+* What happens after success or failure
+* The final result shown to the user
+
+Use the following structure for every feature:
+
+### Feature: [Feature Name]
+
+#### User Action
+
+What button, menu, form, or navigation item the user clicks.
+
+#### Request Flow
+
+Step-by-step request flow.
+
+Example:
+
+1. User clicks "Login".
+2. Request sent to route `/login`.
+3. Middleware `guest` executes.
+4. Controller `AuthController@login()` executes.
+5. Validation runs.
+6. User model queries database.
+7. Password verification occurs.
+8. Session/token is created.
+9. Redirect to dashboard.
+
+#### Files Involved
+
+List every file involved in the flow:
+
+* Routes file
+* Middleware file
+* Controller file
+* Request/Validation file
+* Service file
+* Helper file
+* Model file
+* View/Page/Component file
+* Configuration files (if used)
+
+For each file explain:
+
+* Why it is used
+* What code inside it is executed
+
+#### Database Flow
+
+Explain:
+
+* Tables used
+* Records created
+* Records updated
+* Records deleted
+* Relationships involved
+
+#### Success Flow
+
+What happens when the operation succeeds.
+
+#### Error Flow
+
+What happens when validation fails, authorization fails, database errors occur, or business rules fail.
+
+#### Final Result
+
+What the user sees at the end.
+
+Analyze these features:
+
+1. Register and Email Verification
+2. Login
+3. Logout
+4. User Profile Update
+5. Booking / Reservation Flow
+6. Payment Flow
+7. Search Car Feature
+8. Car Detail Feature
+9. Admin Update Reservation Status
+10. Admin Add Car
+11. Admin Edit Car
+12. Admin Delete Car
+13. User Add Review
+14. Admin Approve Review
+15. Admin Reject/Delete Review
+16. Reservation Report (Cetak Laporan Reservasi)
+17. Car Report (Cetak Laporan Mobil)
+18. Dashboard Statistics
+20. Role and Permission Handling
+21. Authentication and Authorization Flow
+22. File Upload Flow
+23. Middleware Execution Flow
+24. Any other feature found in the codebase
+
+Additional Requirements:
+
+* Use only the actual source code.
+* Do not make assumptions.
+* Mention every file that participates in the execution flow.
+* Mention middleware execution order.
+* Mention route definitions.
+* Mention controller methods.
+* Mention model relationships.
+* Mention service/helper usage.
+* Mention validation rules.
+* Mention database operations.
+* Mention redirects and rendered views.
+* Mention API calls if applicable.
+* Create flow diagrams using text where helpful.
+* Explain the process as if teaching a developer who is new to the project.
+* Be exhaustive and do not skip any code path involved in the feature.

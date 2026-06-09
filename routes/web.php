@@ -30,40 +30,43 @@ Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 've
     ->name('verification.verify');
 
 
-// ========== CAR ROUTES ==========
-Route::get('/home', [MenuController::class, 'showHomePage']);
-Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
-Route::get('/cars/search', [CarController::class, 'search'])->name('cars.search');
-Route::get('/cars/{car}', [CarController::class, 'show'])->name('cars.show');
+Route::middleware('user')->group(function () {
+    // ========== CAR ROUTES ==========
+    Route::get('/home', [MenuController::class, 'showHomePage']);
+    Route::get('/cars', [CarController::class, 'index'])->name('cars.index');
+    Route::get('/cars/search', [CarController::class, 'search'])->name('cars.search');
+    Route::get('/cars/{car}', [CarController::class, 'show'])->name('cars.show');
 
-// ======= Reservation routes for users =======
-Route::get('/reservations/create/{car}', [ReservationController::class, 'create'])->name('reservations.create');
-Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
-Route::get('/reservations', [ReservationController::class, 'myReservations'])->name('reservations.my');
-Route::get('/my-reservations', [ReservationController::class, 'myReservations'])->name('my-reservations');
-Route::post('/reservations/{id}/cancel', [ReservationController::class, 'cancel'])->name('reservations.cancel');
-Route::get('/reservations/{car}/available-dates', [ReservationController::class, 'availableDates'])->name('reservations.available-dates');
+    // ======= Reservation routes for users =======
+    Route::get('/reservations/create/{car}', [ReservationController::class, 'create'])->name('reservations.create');
+    Route::post('/reservations', [ReservationController::class, 'store'])->name('reservations.store');
+    Route::get('/reservations', [ReservationController::class, 'myReservations'])->name('reservations.my');
+    Route::get('/my-reservations', [ReservationController::class, 'myReservations'])->name('my-reservations');
+    Route::post('/reservations/{id}/cancel', [ReservationController::class, 'cancel'])->name('reservations.cancel');
+    Route::get('/reservations/{car}/available-dates', [ReservationController::class, 'availableDates'])->name('reservations.available-dates');
 
-// ======= payment routes ========
-Route::get('/payments/{id}', [PaymentController::class, 'show'])->name('payments.show');
-Route::post('/payments/{id}/process', [PaymentController::class, 'process'])->name('payment.process');
-Route::get('/payments/{id}/success', [PaymentController::class, 'success'])->name('payment.success');
+    // ======= payment routes ========
+    Route::get('/payments/{id}', [PaymentController::class, 'show'])->name('payments.show');
+    Route::post('/payments/{id}/process', [PaymentController::class, 'process'])->name('payment.process');
+    Route::get('/payments/{id}/success', [PaymentController::class, 'success'])->name('payment.success');
 
-// tambah routes review
-// Review routes for users
-Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
-Route::get('/reviews', [ReviewController::class, 'myReviews'])->name('reviews.my');
-Route::get('/reviews/{id}/edit', [ReviewController::class, 'edit'])->name('reviews.edit');
-Route::put('/reviews/{id}', [ReviewController::class, 'update'])->name('reviews.update');
-Route::delete('/reviews/{id}', [ReviewController::class, 'destroyOwn'])->name('reviews.destroy');
+    // tambah routes review
+    // Review routes for users
+    Route::post('/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+    Route::get('/reviews', [ReviewController::class, 'myReviews'])->name('reviews.my');
+    Route::get('/reviews/{id}/edit', [ReviewController::class, 'edit'])->name('reviews.edit');
+    Route::put('/reviews/{id}', [ReviewController::class, 'update'])->name('reviews.update');
+    Route::delete('/reviews/{id}', [ReviewController::class, 'destroyOwn'])->name('reviews.destroy');
+});
 
-Route::get('/admin/dashboard', [MenuController::class, 'showAdminDashboard']);
+Route::middleware('admin')->group(function () {
+    Route::get('/admin/dashboard', [MenuController::class, 'showAdminDashboard']);
 
     // Report routes
     Route::get('/admin/reports/cars', [ReportController::class, 'exportCarsPdf'])->name('admin.reports.cars');
     Route::get('/admin/reports/reservations', [ReportController::class, 'exportReservationsPdf'])->name('admin.reports.reservations');
 
-// TEST ROUTE - Remove this after debugging
+    // TEST ROUTE - Remove this after debugging
     Route::get('/admin/test-update', function () {
         return view('test-update');
     });
@@ -95,4 +98,5 @@ Route::get('/admin/dashboard', [MenuController::class, 'showAdminDashboard']);
     Route::post('/admin/reviews/{id}/approve', [ReviewController::class, 'approve'])->name('admin.reviews.approve');
     Route::post('/admin/reviews/{id}/reject', [ReviewController::class, 'reject'])->name('admin.reviews.reject');
     Route::delete('/admin/reviews/{id}', [ReviewController::class, 'destroy'])->name('admin.reviews.destroy');
+});
 
