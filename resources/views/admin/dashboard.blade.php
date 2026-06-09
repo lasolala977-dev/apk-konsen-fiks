@@ -403,21 +403,29 @@
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     @php
+                                        /**
+                                         * MASALAH: Status pembayaran masih menampilkan status lama (misal: "Belum Bayar") meskipun pesanan telah dibatalkan.
+                                         * SOLUSI: Menimpa nilai tampilan status pembayaran menjadi "dibatalkan" jika status utama reservasi adalah 'dibatalkan'.
+                                         * MANFAAT: Mencegah kebingungan Admin dengan memastikan informasi visual yang ditampilkan konsisten.
+                                         */
+                                        $currentPaymentStatus = $reservation->status === 'dibatalkan' ? 'dibatalkan' : $reservation->payment_status;
                                         $paymentColors = [
                                             'belum_bayar' => 'bg-gray-100 text-gray-800',
                                             'dp' => 'bg-yellow-100 text-yellow-800',
                                             'lunas' => 'bg-green-100 text-green-800',
+                                            'dibatalkan' => 'bg-red-100 text-red-800',
                                         ];
                                         $paymentLabels = [
                                             'belum_bayar' => 'Belum Bayar',
                                             'dp' => 'DP',
                                             'lunas' => 'Lunas',
+                                            'dibatalkan' => 'Dibatalkan',
                                         ];
                                         $paymentColor =
-                                            $paymentColors[$reservation->payment_status] ?? 'bg-gray-100 text-gray-800';
+                                            $paymentColors[$currentPaymentStatus] ?? 'bg-gray-100 text-gray-800';
                                         $paymentLabel =
-                                            $paymentLabels[$reservation->payment_status] ??
-                                            $reservation->payment_status;
+                                            $paymentLabels[$currentPaymentStatus] ??
+                                            $currentPaymentStatus;
                                     @endphp
                                     <span
                                         class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $paymentColor }}">
@@ -466,8 +474,13 @@
                                         {{ $returnStatus }}
                                     </span>
                                 </td>
+                                <!--
+                                    MASALAH: Tanggal Pengembalian menampilkan teks "Belum Kembali" untuk pesanan yang dibatalkan (padahal mobil tidak pernah diambil).
+                                    SOLUSI: Menambahkan kondisi logika `($reservation->status == 'dibatalkan' ? '-' : 'Belum Kembali')`.
+                                    MANFAAT: Menampilkan tanda strip "-" (Not Applicable) untuk pesanan batal, sehingga data lebih logis.
+                                -->
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    {{ $reservation->status == 'selesai' ? \Carbon\Carbon::parse($reservation->updated_at)->format('Y-m-d') : 'Belum Kembali' }}
+                                    {{ $reservation->status == 'selesai' ? \Carbon\Carbon::parse($reservation->updated_at)->format('Y-m-d') : ($reservation->status == 'dibatalkan' ? '-' : 'Belum Kembali') }}
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                     <button

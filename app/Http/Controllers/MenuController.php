@@ -66,13 +66,24 @@ class MenuController extends Controller
         return back();
     }
 
+    /**
+     * MASALAH: Kartu statistik (Total Pemesanan, Total Pendapatan, Mobil Populer, dll)
+     *          sebelumnya menghitung reservasi dengan status 'dibatalkan', sehingga
+     *          data yang ditampilkan menjadi tidak akurat.
+     * SOLUSI: Menambahkan kondisi `->where('status', '!=', 'dibatalkan')` pada
+     *         query untuk memastikan data reservasi yang dibatalkan tidak dihitung.
+     * MANFAAT: Admin mendapatkan data statistik yang valid, akurat, dan dapat
+     *          diandalkan untuk pengambilan keputusan bisnis.
+     */
     public function showAdminDashboard()
     {
-        // Total pendapatan dari pembayaran lunas
-        $totalRevenue = Reservation::where('payment_status', 'lunas')->sum('total_price');
+        // Total pendapatan dari pembayaran lunas (kecuali yang dibatalkan)
+        $totalRevenue = Reservation::where('payment_status', 'lunas')
+            ->where('status', '!=', 'dibatalkan')
+            ->sum('total_price');
 
-        // Total pemesanan
-        $totalReservations = Reservation::count();
+        // Total pemesanan (kecuali yang dibatalkan)
+        $totalReservations = Reservation::where('status', '!=', 'dibatalkan')->count();
 
         // Pesanan aktif (dikonfirmasi atau sedang berjalan)
         $activeReservations = Reservation::whereIn('status', ['dikonfirmasi', 'sedang_berlangsung'])->count();
@@ -81,8 +92,9 @@ class MenuController extends Controller
         $averageRating = Review::approved()->avg('rating') ?? 0;
         $pendingReviews = Review::pending()->count();
 
-        // Pendapatan harian (3 hari terakhir) - berdasarkan pembayaran lunas
+        // Pendapatan harian (3 hari terakhir) - berdasarkan pembayaran lunas, bukan yang batal
         $dailyRevenue = Reservation::where('payment_status', 'lunas')
+            ->where('status', '!=', 'dibatalkan')
             ->select(
                 DB::raw('DATE(created_at) as date'),
                 DB::raw('SUM(total_price) as revenue'),
@@ -97,12 +109,12 @@ class MenuController extends Controller
         $completedReservations = Reservation::where('status', 'selesai')->count();
         $canceledReservations = Reservation::where('status', 'dibatalkan')->count();
 
-        // Mobil terpopuler (berdasarkan pembayaran lunas)
+        // Mobil terpopuler (berdasarkan pembayaran lunas dan tidak dibatalkan)
         $popularCars = Car::withCount(['reservations' => function ($q) {
-            $q->where('payment_status', 'lunas');
+            $q->where('payment_status', 'lunas')->where('status', '!=', 'dibatalkan');
         }])
             ->withSum(['reservations' => function ($q) {
-                $q->where('payment_status', 'lunas');
+                $q->where('payment_status', 'lunas')->where('status', '!=', 'dibatalkan');
             }], 'total_price')
             ->having('reservations_count', '>', 0)
             ->orderBy('reservations_count', 'desc')
