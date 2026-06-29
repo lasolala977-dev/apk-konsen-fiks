@@ -23,12 +23,26 @@ class ReportController extends Controller
     /**
      * Tampilkan laporan reservasi untuk dicetak
      */
-    public function exportReservationsPdf()
+    public function exportReservationsPdf(Request $request)
     {
+        $validated = $request->validate([
+            'month' => ['nullable', 'integer', 'between:1,12'],
+            'year' => ['nullable', 'integer', 'min:1900', 'max:' . (now()->year + 1)],
+        ]);
+
         // Ambil data reservasi beserta relasinya
-        $reservations = Reservation::with(['user', 'car'])
-                                   ->orderBy('created_at', 'desc')
-                                   ->get();
+        $reservationsQuery = Reservation::with(['user', 'car'])
+            ->orderBy('created_at', 'desc');
+
+        if ($request->filled('month')) {
+            $reservationsQuery->whereMonth('start_date', (int) $validated['month']);
+        }
+
+        if ($request->filled('year')) {
+            $reservationsQuery->whereYear('start_date', (int) $validated['year']);
+        }
+
+        $reservations = $reservationsQuery->get();
 
         // Tampilkan view HTML
         return view('admin.reports.reservations_pdf', compact('reservations'));

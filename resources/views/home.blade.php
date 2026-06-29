@@ -25,7 +25,7 @@
 
   <body class="bg-sec-400">
 
-      {{-- 
+      {{--
         Kondisi Sebelumnya: Kode navbar ditulis berulang (duplikasi) sepanjang puluhan baris di setiap halaman pengguna.
         Perbaikan: Menggunakan komponen Navbar Pengguna (<x-user-navbar />).
         Manfaat: Mencegah duplikasi kode (DRY) dan memudahkan pemeliharaan.
@@ -44,7 +44,7 @@
                       <div class="md:hidden flex justify-center w-full mb-8">
                         <!-- fix nama file gambarnya typo makanya dia tra muncul-->
                           <!-- <img loading="lazy" src="/storage/images/home car.png" alt="home car"> -->
-                          <img loading="lazy" src="/storage/images/hero.png" alt="home car" class="w-full max-w-sm">
+                         <!-- <img loading="lazy" src="/storage/images/hero.png" alt="home car" class="w-full max-w-sm"> -->
                       </div>
                       <p class="text-justify md:text-left text-gray-800 md:mx-0 mx-4 md:pr-10 text-lg">Mau liburan akhir pekan atau perjalanan jauh, kami siap
                           membantu. Dengan pilihan kendaraan yang beragam dan sistem pemesanan yang mudah, sewa mobil
@@ -74,7 +74,7 @@
                           @endif
                       </div>
                   </div>
-                  
+
                   <div class="hidden md:flex md:w-1/2 justify-end items-center pl-8">
                       <img loading="lazy" src="/storage/images/hero.png" alt="home car" class="w-full max-w-2xl object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500">
                   </div>

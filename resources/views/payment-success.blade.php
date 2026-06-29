@@ -6,13 +6,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Berhasil - Rental Mobil</title>
     @vite('resources/css/app.css')
+    <style>
+        @media print {
+            body {
+                background: #ffffff !important;
+            }
+
+            .print-container {
+                min-height: auto !important;
+                padding: 0 !important;
+            }
+
+            .print-card {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body class="bg-gray-50">
-    <div class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="print-container min-h-screen flex items-center justify-center py-12 px-4">
         <div class="max-w-2xl w-full">
             <!-- Success Card -->
-            <div class="bg-white rounded-lg shadow-lg p-8 text-center">
+            <div class="print-card bg-white rounded-lg shadow-lg p-8 text-center">
                 <!-- Success Icon -->
                 <div class="mb-6">
                     <div class="mx-auto w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
@@ -87,7 +108,11 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <div class="no-print flex flex-col sm:flex-row gap-4 justify-center">
+                    <button type="button" onclick="window.print()"
+                        class="inline-block bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                        Cetak Faktur
+                    </button>
                     <a href="/home"
                         class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
                         Kembali ke Beranda
